@@ -1793,6 +1793,14 @@ figcaption span {
 }
 
 
+/* Desktop jury intro: keep the full explanatory line on one line. */
+@media (min-width: 721px) {
+  #jury .hd p {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
 /* Mobile-only composition: desktop layout and rendering remain unchanged. */
 @media (max-width: 720px) {
   :root {
@@ -1930,17 +1938,18 @@ figcaption span {
   .cinema-dock {
     bottom: max(10px, env(safe-area-inset-bottom, 10px));
     left: 50%;
-    width: min(420px, calc((100vw - 28px) * 0.666667));
+    width: min(420px, calc((100vw - 28px) * 0.333333));
     padding: 5px 6px;
     gap: 0;
     transform: translateX(-50%);
     border-radius: 10px;
   }
   .dock-reel, .dock-dots { display: none !important; }
-  .dock-step { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .dock-step { width: 100%; display: flex; flex-flow: row nowrap; align-items: center; justify-content: space-between; gap: 4px; }
   .step-btn {
     flex: 1 1 0;
     min-width: 0;
+    white-space: nowrap;
     min-height: 28px;
     height: 28px;
     padding: 6px 5px;
