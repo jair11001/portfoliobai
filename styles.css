@@ -1583,8 +1583,22 @@ figcaption span {
 
 .dock-step {
   display: flex;
+  flex-flow: row nowrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+}
+
+.dock-step > .step-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 38px;
+  min-height: 38px;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .step-btn {
@@ -1946,10 +1960,9 @@ figcaption span {
   }
   .dock-reel, .dock-dots { display: none !important; }
   .dock-step { width: 100%; display: flex; flex-flow: row nowrap; align-items: center; justify-content: space-between; gap: 4px; }
-  .step-btn {
+  .dock-step > .step-btn {
     flex: 1 1 0;
     min-width: 0;
-    white-space: nowrap;
     min-height: 28px;
     height: 28px;
     padding: 6px 5px;
