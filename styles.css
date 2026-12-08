@@ -1809,7 +1809,6 @@ figcaption span {
     letter-spacing: 0.012em;
   }
 
-  .nav, .sheet { display: none !important; }
 
   .stage-sec {
     padding: 76px 0 94px;
@@ -1836,13 +1835,7 @@ figcaption span {
   }
 
   .hg { gap: 22px; }
-  .hero-kicker {
-    max-width: 100%;
-    font-size: 0.60rem;
-    line-height: 1.55;
-    letter-spacing: 0.12em;
-    white-space: normal;
-  }
+  .hero-kicker { display: none !important; }
   .hero-title-row { gap: 12px; }
   .hero-wrap h1 { font-size: clamp(64px, 18vw, 92px); }
   .hero-en-sig { font-size: clamp(22px, 6vw, 30px); }
@@ -1937,22 +1930,24 @@ figcaption span {
   .cinema-dock {
     bottom: max(10px, env(safe-area-inset-bottom, 10px));
     left: 50%;
-    width: calc(100% - 28px);
-    padding: 8px;
+    width: min(420px, calc((100vw - 28px) * 0.666667));
+    padding: 5px 6px;
     gap: 0;
     transform: translateX(-50%);
-    border-radius: 14px;
+    border-radius: 10px;
   }
   .dock-reel, .dock-dots { display: none !important; }
-  .dock-step { width: 100%; gap: 10px; }
+  .dock-step { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .step-btn {
     flex: 1 1 0;
     min-width: 0;
-    min-height: 42px;
-    padding: 11px 8px;
-    border-radius: 10px;
-    font-size: 0.84rem;
-    letter-spacing: 0.04em;
+    min-height: 28px;
+    height: 28px;
+    padding: 6px 5px;
+    border-radius: 7px;
+    font-size: 0.72rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
   }
 
   /* The mobile lightbox uses the source image, not the fixed 1280x760 WebGL canvas. */
