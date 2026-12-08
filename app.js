@@ -1096,6 +1096,7 @@
     }
 
     activeIdx = targetIdx;
+    loadSectionMedia(nextSec);
 
     navBtns.forEach(function (b, i) {
       b.classList.toggle('on', i === activeIdx);
@@ -1294,6 +1295,14 @@
     if (mediaObserver) mediaObserver.observe(m);
     else loadMediaImage(m);
   });
+  function loadSectionMedia(section) {
+    if (!section) return;
+    section.querySelectorAll('.media[data-slot]').forEach(function (m) {
+      if (mediaObserver) mediaObserver.unobserve(m);
+      loadMediaImage(m);
+    });
+  }
+  loadSectionMedia(sections[0]);
   refreshEmptyStates();
 
   // =========================================================================
@@ -1378,6 +1387,25 @@
   }
 
   var lbSet = [], lbPos = 0, lbProg = 0, lbAnimId = 0;
+  var lbSourceRatio = 1.5;
+
+  function fitLightboxViewport() {
+    if (!mobilePrismQuery.matches) {
+      lbViewport.style.removeProperty('width');
+      lbViewport.style.removeProperty('height');
+      return;
+    }
+    var availableHeight = Math.max(180, window.innerHeight - 220);
+    var availableWidth = Math.max(160, window.innerWidth - 24);
+    var width = Math.min(availableWidth, availableHeight * lbSourceRatio);
+    var height = width / lbSourceRatio;
+    lbViewport.style.width = Math.round(width) + 'px';
+    lbViewport.style.height = Math.round(height) + 'px';
+  }
+
+  window.addEventListener('resize', function () {
+    if (lb.classList.contains('on')) fitLightboxViewport();
+  });
 
   function capOf(img) {
     var it = img.closest('[data-item], figure');
@@ -1398,7 +1426,9 @@
     lb.classList.toggle('single', lbSet.length < 2);
     lbFallbackImg.src = targetImg.currentSrc || targetImg.src;
     var sourceRatio = targetImg.naturalWidth && targetImg.naturalHeight ? targetImg.naturalWidth / targetImg.naturalHeight : 1.5;
+    lbSourceRatio = sourceRatio;
     lbViewport.style.setProperty('--lb-ar', sourceRatio.toFixed(5));
+    fitLightboxViewport();
 
     if (!lbWebGL) {
       lbFallbackImg.src = targetImg.src;
