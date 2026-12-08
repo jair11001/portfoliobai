@@ -26,7 +26,7 @@ html, body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: var(--obsidian);
+  background: transparent;
   color: var(--text-main);
   font-family: var(--cn);
   -webkit-font-smoothing: antialiased;
@@ -101,10 +101,17 @@ html, body {
   var hud = document.getElementById('introHud');
   var hudBadge = document.getElementById('hudBadge');
 
+  function notifyParent() {
+    if (window.parent !== window) {
+      try { window.parent.postMessage('introDone', '*'); } catch (e) {}
+    }
+  }
+
   var gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) {
     canvas.style.display = 'none';
     hud.style.display = 'none';
+    notifyParent();
     return;
   }
 
@@ -377,6 +384,7 @@ html, body {
     isDone = true;
     canvas.classList.add('finished');
     hud.classList.add('finished');
+    notifyParent();
   }
 
   canvas.addEventListener('click', finishIntro);
