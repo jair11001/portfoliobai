@@ -1229,7 +1229,22 @@
   });
 
   function refreshEmptyStates() {
-    function loadMediaImage(m) {
+    document.querySelectorAll('.media[data-slot]').forEach(function (m) {
+      var item = m.closest('[data-item]');
+      if (!item) return;
+      var ok = m.classList.contains('has-src');
+      if (item.hasAttribute('data-keep')) item.classList.toggle('noimg', !ok);
+      else item.classList.toggle('is-empty', !ok);
+    });
+    document.querySelectorAll('[data-group]').forEach(function (g) {
+      var e = !g.querySelector('.has-src');
+      g.classList.toggle('is-empty', e);
+      var p = g.previousElementSibling;
+      if (p && p.classList.contains('k2')) p.classList.toggle('is-empty', e);
+    });
+  }
+
+  function loadMediaImage(m) {
     if (m._mediaLoaded) return;
     var it = m._img || norm(CFG[m.dataset.slot]);
     if (!it || !it.src) return;
@@ -1279,6 +1294,7 @@
     if (mediaObserver) mediaObserver.observe(m);
     else loadMediaImage(m);
   });
+  refreshEmptyStates();
 
   // =========================================================================
   // WebGL 液体银盐流体置换灯箱
