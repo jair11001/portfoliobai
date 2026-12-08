@@ -3909,5 +3909,48 @@ figcaption span {
   requestAnimationFrame(renderLoop);
 })();
 </script>
+<!-- ===== 开场动画覆盖层：开始 ===== -->
+<div id="introOverlay">
+  <iframe src="kaichang.html" title="开场动画"></iframe>
+</div>
+
+<style>
+  #introOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #030407;
+    transition: opacity 0.7s ease;
+  }
+  #introOverlay.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #introOverlay iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>
+
+<script>
+  (function () {
+    var overlay = document.getElementById('introOverlay');
+    function closeIntro() {
+      if (!overlay || overlay.classList.contains('hide')) return;
+      overlay.classList.add('hide');
+      setTimeout(function () {
+        if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      }, 800);
+    }
+    window.addEventListener('message', function (e) {
+      if (e.data === 'introDone') closeIntro();
+    });
+    // 兜底：最多 8 秒后自动移除，防止动画卡住
+    setTimeout(closeIntro, 8000);
+  })();
+</script>
+<!-- ===== 开场动画覆盖层：结束 ===== -->
 </body>
 </html>
