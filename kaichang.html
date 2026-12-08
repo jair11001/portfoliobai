@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BAI JIE — 方案二精修：暗房银盐液体显影</title>
+<title>BAI JIE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -13,13 +13,9 @@
   --gold-core: #ffe9a8;
   --gold-mid: #f5b942;
   --text-main: rgba(255, 249, 236, 0.96);
-  --text-sub: rgba(226, 212, 184, 0.80);
-  --glass-border: rgba(255, 214, 122, 0.28);
   --cn: "Noto Serif SC", "Songti SC", serif;
   --en-display: "Cinzel", Georgia, serif;
-  --en-italic: "Cormorant Garamond", Georgia, serif;
   --mono: "JetBrains Mono", monospace;
-  --sans: "Inter", -apple-system, sans-serif;
   --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -34,93 +30,6 @@ html, body {
   color: var(--text-main);
   font-family: var(--cn);
   -webkit-font-smoothing: antialiased;
-}
-
-/* 顶部极简重播控制 */
-.top-ctrl {
-  position: fixed;
-  top: 20px;
-  right: 24px;
-  z-index: 300;
-  display: flex;
-  gap: 10px;
-}
-
-.ctrl-pill {
-  appearance: none;
-  padding: 9px 15px;
-  border-radius: 999px;
-  background: linear-gradient(155deg, rgba(14, 18, 28, 0.82), rgba(5, 7, 12, 0.90));
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 236, 178, 0.14);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.14em;
-  color: var(--gold-core);
-  cursor: pointer;
-  transition: all 0.28s var(--ease-cinema);
-}
-
-.ctrl-pill:hover {
-  background: var(--gold-core);
-  color: #050403;
-  border-color: var(--gold-core);
-}
-
-/* 底层主页舞台：模拟相纸在显影液中从潜影逐步定影清晰 */
-.mock-home {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: radial-gradient(circle at 50% 45%, rgba(36, 24, 10, 0.46) 0%, #030407 72%);
-  opacity: 0;
-  transform: translateY(12px) scale(1.022);
-  filter: blur(8px) sepia(0.22) contrast(0.92);
-  transition:
-    opacity 1.05s var(--ease-cinema),
-    transform 1.2s var(--ease-cinema),
-    filter 1.15s var(--ease-cinema);
-}
-
-.mock-home.revealed {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0px) sepia(0) contrast(1);
-}
-
-.mock-kicker {
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.28em;
-  color: var(--gold-mid);
-  padding: 7px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 214, 122, 0.34);
-  background: rgba(245, 185, 66, 0.10);
-  margin-bottom: 18px;
-}
-
-.mock-name {
-  margin: 0;
-  font: 900 clamp(68px, 11vw, 138px)/1 var(--cn);
-  letter-spacing: 0.06em;
-  background: linear-gradient(135deg, #fffcf4 0%, #ffe6a3 52%, #e59a24 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 16px 38px rgba(245, 185, 66, 0.26));
-}
-
-.mock-role {
-  margin: 16px 0 0;
-  font: 600 18px/1.6 var(--cn);
-  letter-spacing: 0.34em;
-  color: var(--text-sub);
 }
 
 /* WebGL2 精密流体显影画布 */
@@ -141,7 +50,7 @@ html, body {
   pointer-events: none;
 }
 
-/* 严格继承第一版方案二的简洁排印基因，仅增强字体渲染与光影细腻度 */
+/* 只保留中间的 BAI JIE 大字 */
 .intro-hud {
   position: fixed;
   inset: 0;
@@ -164,15 +73,7 @@ html, body {
   transition: transform 0.55s var(--ease-cinema), opacity 0.42s ease, filter 0.45s ease;
 }
 
-.hud-code {
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.34em;
-  color: rgba(255, 224, 172, 0.90);
-  text-shadow: 0 0 16px rgba(215, 78, 36, 0.65);
-}
-
 .hud-big-num {
-  margin-top: 14px;
   font: 600 clamp(40px, 5.6vw, 68px)/1 var(--en-display);
   letter-spacing: 0.22em;
   color: #fff6e4;
@@ -180,51 +81,17 @@ html, body {
     0 2px 24px rgba(0, 0, 0, 0.78),
     0 0 28px rgba(245, 185, 66, 0.45);
 }
-
-.hud-sub {
-  margin-top: 13px;
-  font: italic 500 16px/1.4 var(--en-italic);
-  letter-spacing: 0.22em;
-  color: rgba(255, 232, 184, 0.78);
-}
-
-.skip-hint {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 70;
-  font: 500 10px/1 var(--mono);
-  letter-spacing: 0.24em;
-  color: rgba(255, 232, 178, 0.48);
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
 </style>
 </head>
 <body>
-
-<div class="top-ctrl">
-  <button type="button" class="ctrl-pill" id="replayBtn">↻ 重播显影</button>
-</div>
-
-<main class="mock-home" id="mockHome">
-  <div class="mock-kicker">OPTICAL PRISM · SCREENWRITER · PRODUCER · CURATOR</div>
-  <h1 class="mock-name">白杰</h1>
-  <p class="mock-role">编剧 · 制片 · 策展人</p>
-</main>
 
 <canvas id="introGlCanvas"></canvas>
 
 <div class="intro-hud" id="introHud">
   <div class="hud-center-badge" id="hudBadge">
-    <div class="hud-code" id="hudTopCode">SILVER-HALIDE BATH // 00%</div>
     <div class="hud-big-num" id="hudMainText">BAI JIE</div>
-    <div class="hud-sub" id="hudSubText">DEVELOPING ARCHIVE · 2026</div>
   </div>
 </div>
-
-<div class="skip-hint" id="skipHint">CLICK ANYWHERE TO SKIP INTRO · 点击画面可立即跳过</div>
 
 <script>
 (function () {
@@ -233,13 +100,9 @@ html, body {
   var canvas = document.getElementById('introGlCanvas');
   var hud = document.getElementById('introHud');
   var hudBadge = document.getElementById('hudBadge');
-  var hudTopCode = document.getElementById('hudTopCode');
-  var mockHome = document.getElementById('mockHome');
-  var skipHint = document.getElementById('skipHint');
 
   var gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) {
-    mockHome.classList.add('revealed');
     canvas.style.display = 'none';
     hud.style.display = 'none';
     return;
@@ -253,7 +116,7 @@ html, body {
 
   var quadVS = '#version 300 es\nin vec2 aPos; out vec2 vUv; void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }';
 
-  // 核心显影着色器：在第一版方案二基础上升级 Simplex 梯度流体 + 微弯月面光学法线 + 薄膜色散
+  // 核心显影着色器
   var sceneFS = [
     '#version 300 es',
     'precision highp float;',
@@ -264,7 +127,6 @@ html, body {
     'uniform float uProg;',
     'uniform vec2 uPointer;',
 
-    // 2D Simplex 连续梯度噪声：消除方块网格痕迹，使液膜边缘如真丝水银般柔滑
     'vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }',
     'vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }',
     'vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }',
@@ -291,7 +153,6 @@ html, body {
     '  return 130.0 * dot(m, g);',
     '}',
 
-    // 多频柔和 FBM 液体流场
     'float liquidFbm(vec2 p, float t) {',
     '  float v = 0.0; float a = 0.52;',
     '  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);',
@@ -303,7 +164,6 @@ html, body {
     '  return v;',
     '}',
 
-    // 显影液波前高度场（用于计算物理法线与主次双波纹）
     'float evalMeniscus(vec2 p, float dist, float t, float prog) {',
     '  float n1 = liquidFbm(p * 1.45 + uPointer * 0.18, t);',
     '  float n2 = snoise(p * 4.8 - vec2(t * 0.22, -t * 0.18)) * 0.5 + 0.5;',
@@ -331,7 +191,6 @@ html, body {
     '  float radius = mix(-0.18, 1.32, pow(uProg, 1.12));',
     '  float delta = waveFront - radius;',
 
-    // 有限差分法线：模拟暗房顶灯掠过显影液弧面时的丝缎光泽
     '  float eps = 0.003;',
     '  float hC = evalMeniscus(p, dist, uTime, uProg);',
     '  float hX = evalMeniscus(p + vec2(eps * asp, 0.0), length(p + vec2(eps * asp, 0.0)), uTime, uProg);',
@@ -341,13 +200,11 @@ html, body {
     '  vec3 halfVec = normalize(lightDir + vec3(0.0, 0.0, 1.0));',
     '  float spec = pow(max(dot(normal, halfVec), 0.0), 44.0);',
 
-    // 1. 未显影区域：深邃暗房安全灯红晕 + 微不可察的银盐相纸纤维质感
     '  vec3 safelight = vec3(0.036, 0.006, 0.005)',
     '                 + vec3(0.24, 0.026, 0.014) * exp(-dist * 1.75) * (0.76 + 0.24 * n1)',
     '                 + vec3(0.32, 0.052, 0.020) * pow(n1, 2.3) * 0.34;',
     '  safelight *= (0.94 + 0.06 * paperFiber);',
 
-    // 2. 忠实保留第一版方案二的「主琥珀金波峰 + 次级暖铜余波」双层结构，并加入细微色散过渡
     '  float rimBand = exp(-pow(delta / 0.034, 2.0));',
     '  float subRipple = exp(-pow((delta + 0.062) / 0.021, 2.0)) * 0.52;',
     '  float innerCore = exp(-pow((delta - 0.006) / 0.014, 2.0)) * 0.45;',
@@ -356,14 +213,11 @@ html, body {
     '                  + vec3(1.58, 1.24, 0.62) * innerCore',
     '                  + vec3(0.96, 0.42, 0.12) * subRipple;',
 
-    // 液膜弧面镜面反射高光（克制提亮质感，不过曝）
     '  vec3 meniscusSpec = vec3(1.35, 1.04, 0.56) * spec * 0.68;',
 
-    // 暗房托盘边缘柔和暗角
     '  vec2 vig = uv * (1.0 - uv);',
     '  float vignette = mix(0.62, 1.0, smoothstep(0.0, 0.055, vig.x * vig.y * 16.0));',
 
-    // 波纹扫过后的溶解遮罩
     '  float coverMask = smoothstep(radius - 0.042, radius + 0.052, waveFront);',
     '  float endFade = 1.0 - smoothstep(0.86, 1.0, uProg);',
 
@@ -375,7 +229,6 @@ html, body {
     '}'
   ].join('\n');
 
-  // 单级柔和光学微晕（Kawase Blur）
   var blurFS = [
     '#version 300 es',
     'precision highp float;',
@@ -397,7 +250,6 @@ html, body {
     '}'
   ].join('\n');
 
-  // ACES Filmic 色调映射 + 细腻银盐颗粒合成
   var compFS = [
     '#version 300 es',
     'precision highp float;',
@@ -421,11 +273,9 @@ html, body {
     '  vec4 base = texture(uScene, vUv);',
     '  vec3 bloom = texture(uBloom, vUv).rgb;',
 
-    // 适当叠加 36% 柔和胶片光晕，赋予液体边缘丝绸般的空气感
     '  vec3 hdr = base.rgb + bloom * vec3(1.08, 0.90, 0.72) * 0.36;',
     '  vec3 ldr = acesTone(hdr * 1.18);',
 
-    // 细腻银盐颗粒（随遮罩自然衰减）
     '  float grain = (hash21(vUv * 340.0 + fract(uTime * 24.0) * 97.0) - 0.5) * 0.032;',
     '  ldr = clamp(ldr + grain * base.a, 0.0, 1.0);',
 
@@ -515,25 +365,20 @@ html, body {
   function startIntro() {
     isDone = false;
     startTime = performance.now();
-    mockHome.classList.remove('revealed');
     canvas.classList.remove('finished');
     hud.classList.remove('finished');
     hudBadge.style.opacity = '1';
     hudBadge.style.transform = 'translateY(0px)';
     hudBadge.style.filter = 'blur(0px)';
-    skipHint.style.opacity = '1';
   }
 
   function finishIntro() {
     if (isDone) return;
     isDone = true;
-    mockHome.classList.add('revealed');
     canvas.classList.add('finished');
     hud.classList.add('finished');
-    skipHint.style.opacity = '0';
   }
 
-  document.getElementById('replayBtn').addEventListener('click', startIntro);
   canvas.addEventListener('click', finishIntro);
 
   function tick(now) {
@@ -545,18 +390,11 @@ html, body {
     pointer.y += (pointer.ty - pointer.y) * 0.06;
 
     if (!isDone) {
-      var pct = Math.min(100, Math.round(p * 115));
-      hudTopCode.textContent = 'SILVER-HALIDE BATH // ' + (pct < 10 ? '0' + pct : pct) + '%';
-
       if (p > 0.52) {
         var fade = Math.max(0, 1 - (p - 0.52) * 3.1);
         hudBadge.style.opacity = fade.toFixed(3);
         hudBadge.style.transform = 'translateY(' + ((1 - fade) * -6).toFixed(1) + 'px)';
         hudBadge.style.filter = 'blur(' + ((1 - fade) * 3).toFixed(2) + 'px)';
-      }
-
-      if (p >= 0.58 && !mockHome.classList.contains('revealed')) {
-        mockHome.classList.add('revealed');
       }
 
       if (p >= 1.0) {
@@ -565,7 +403,6 @@ html, body {
     }
 
     if (!isDone) {
-      // Pass 1: 离屏 16-bit 浮点渲染显影液波前与微法线高光
       gl.bindFramebuffer(gl.FRAMEBUFFER, sceneTarget.fbo);
       gl.viewport(0, 0, sceneTarget.w, sceneTarget.h);
       gl.clearColor(0, 0, 0, 0);
@@ -578,7 +415,6 @@ html, body {
       gl.uniform2f(gl.getUniformLocation(sceneProg, 'uPointer'), pointer.x, pointer.y);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      // Pass 2: 半分辨率单级光学微晕
       gl.bindFramebuffer(gl.FRAMEBUFFER, bloomTarget.fbo);
       gl.viewport(0, 0, bloomTarget.w, bloomTarget.h);
       gl.useProgram(blurProg);
@@ -589,7 +425,6 @@ html, body {
       gl.uniform2f(gl.getUniformLocation(blurProg, 'uTexel'), 1.0 / sceneTarget.w, 1.0 / sceneTarget.h);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      // Pass 3: ACES Filmic 色调映射 + 银盐颗粒合成输出
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.enable(gl.BLEND);
