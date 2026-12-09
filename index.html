@@ -72,38 +72,7 @@ window.SITE_IMAGES = {
 </script>
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" href="app.js" as="script">
-<script>
-/* 全站唯一 RAF 调度器：开场、主舞台、转场与灯箱动画共享同一帧队列 */
-(function(){
-  var nativeRequest=window.requestAnimationFrame.bind(window);
-  var nativeCancel=window.cancelAnimationFrame.bind(window);
-  var pending=new Map(),nextId=1,frameId=0;
-  function schedule(){if(!frameId&&pending.size&&!document.hidden)frameId=nativeRequest(flush);}
-  function flush(timestamp){
-    frameId=0;
-    var batch=Array.from(pending.entries());
-    batch.forEach(function(entry){
-      var id=entry[0],callback=entry[1];
-      if(!pending.has(id))return;
-      pending.delete(id);
-      try{callback(timestamp);}catch(error){setTimeout(function(){throw error;},0);}
-    });
-    schedule();
-  }
-  function request(callback){
-    if(typeof callback!=='function')throw new TypeError('Frame callback must be a function');
-    var id=nextId++;pending.set(id,callback);schedule();return id;
-  }
-  function cancel(id){
-    pending.delete(id);
-    if(!pending.size&&frameId){nativeCancel(frameId);frameId=0;}
-  }
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden&&frameId){nativeCancel(frameId);frameId=0;}else schedule();
-  });
-  window.PageFrame=Object.freeze({request:request,cancel:cancel});
-})();
-</script>
+
 </head>
 <body>
 
@@ -674,8 +643,7 @@ window.SITE_IMAGES = {
   </div>
 </div>
 
-<script src="app.js"></script>
-<!-- 单文档开场层：与主页面共享同一 DOM 和全站 RAF 调度器 -->
+<!-- 单文档开场层：保留原版视觉管线，结束后再启动主页面 -->
 <div id="introOverlay" aria-label="开场动画">
   <canvas id="introGlCanvas" aria-label="点击跳过开场动画"></canvas>
   <div class="intro-hud" id="introHud">
@@ -694,7 +662,6 @@ window.SITE_IMAGES = {
   var hudBadge = document.getElementById('hudBadge');
   var overlay = document.getElementById('introOverlay');
   var introRaf = 0;
-  var safetyTimer = 0;
 
   function loadMainApp() {
     if (window.__portfolioAppLoaded) return;
@@ -981,9 +948,8 @@ window.SITE_IMAGES = {
   function finishIntro() {
     if (isDone) return;
     isDone = true;
-    if (introRaf) window.PageFrame.cancel(introRaf);
+    if (introRaf) cancelAnimationFrame(introRaf);
     introRaf = 0;
-    if (safetyTimer) clearTimeout(safetyTimer);
     canvas.classList.add('finished');
     hud.classList.add('finished');
     overlay.classList.add('hide');
@@ -1000,7 +966,7 @@ window.SITE_IMAGES = {
   canvas.addEventListener('click', finishIntro);
 
   function tick(now) {
-    introRaf = window.PageFrame.request(tick);
+    introRaf = requestAnimationFrame(tick);
     var elapsed = (now - startTime) / 1000;
     var p = Math.min(1, Math.max(0, elapsed / duration));
 
@@ -1063,7 +1029,7 @@ window.SITE_IMAGES = {
   }
 
   startIntro();
-  introRaf = window.PageFrame.request(tick);
+  introRaf = requestAnimationFrame(tick);
 })();
 
 </script>
