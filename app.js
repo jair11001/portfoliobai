@@ -552,7 +552,7 @@
     }
 
     function play(onPeakSwitch, onStartSlowReveal, onFinish) {
-      cancelAnimationFrame(raf);
+      window.PageFrame.cancel(raf);
       over = false;
       T0 = 0; AT = 0;
       try {
@@ -591,9 +591,9 @@
           }, 1050);
         }
 
-        if (!over) raf = requestAnimationFrame(tick);
+        if (!over) raf = window.PageFrame.request(tick);
       }
-      raf = requestAnimationFrame(tick);
+      raf = window.PageFrame.request(tick);
     }
 
     return { play: play };
@@ -1135,7 +1135,7 @@
           applySectionSwitch(targetIdx, true);
         },
         function onStartReveal() {
-          requestAnimationFrame(function () {
+          window.PageFrame.request(function () {
             snowSec.classList.add('snow-slow-reveal-go');
           });
         },
@@ -1446,20 +1446,20 @@
     uploadImageToTexture(lg, texFrom, lbSet[prevIndex]);
     uploadImageToTexture(lg, texTo, targetImg);
     lbProg = 0;
-    cancelAnimationFrame(lbAnimId);
+    window.PageFrame.cancel(lbAnimId);
 
     var startT = performance.now();
     function animStep(now) {
       var raw = Math.min(1, (now - startT) / 860);
       lbProg = 1 - Math.pow(1 - raw, 3);
       if (raw < 1) {
-        lbAnimId = requestAnimationFrame(animStep);
+        lbAnimId = window.PageFrame.request(animStep);
       } else {
         uploadImageToTexture(lg, texFrom, targetImg);
         lbProg = 0;
       }
     }
-    lbAnimId = requestAnimationFrame(animStep);
+    lbAnimId = window.PageFrame.request(animStep);
   }
 
   document.addEventListener('click', function (e) {
@@ -1512,8 +1512,7 @@
   var renderRaf = 0;
 
   function renderLoop(now) {
-    if (document.hidden) { renderRaf = 0; return; }
-    renderRaf = requestAnimationFrame(renderLoop);
+    renderRaf = window.PageFrame.request(renderLoop);
     var dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
     elapsed += dt;
@@ -1577,14 +1576,5 @@
     }
   }
 
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-      if (renderRaf) cancelAnimationFrame(renderRaf);
-      renderRaf = 0;
-      return;
-    }
-    lastTime = performance.now();
-    if (!renderRaf) renderRaf = requestAnimationFrame(renderLoop);
-  });
-  if (!document.hidden) renderRaf = requestAnimationFrame(renderLoop);
+  renderRaf = window.PageFrame.request(renderLoop);
 })();
