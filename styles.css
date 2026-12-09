@@ -2033,3 +2033,16 @@ figcaption span {
   }
 }
 
+
+
+
+/* 开场动画：与主页面共用 DOM、WebGL 生命周期及全站帧调度器 */
+#introOverlay{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#030407;opacity:1;transition:opacity .7s ease}
+#introOverlay.hide{opacity:0;pointer-events:none}
+#introGlCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;pointer-events:auto;cursor:pointer;transition:opacity .72s var(--ease-cinema),visibility .72s}
+#introGlCanvas.finished{opacity:0;visibility:hidden;pointer-events:none}
+#introOverlay .intro-hud{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s var(--ease-cinema),visibility .6s}
+#introOverlay .intro-hud.finished{opacity:0;visibility:hidden}
+#introOverlay .hud-center-badge{text-align:center;transition:transform .55s var(--ease-cinema),opacity .42s ease,filter .45s ease}
+#introOverlay .hud-big-num{font:600 clamp(40px,5.6vw,68px)/1 var(--en-display);letter-spacing:.22em;color:#fff6e4;text-shadow:0 2px 24px rgba(0,0,0,.78),0 0 28px rgba(245,185,66,.45)}
+
